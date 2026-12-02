@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Notebook · Nickleirsch</title>
+    <meta name="description" content="A handwritten notebook of poems." />
+    <meta property="og:title" content="Notebook · Nickleirsch" />
+    <meta property="og:description" content="A handwritten notebook of poems." />
+    <meta name="theme-color" content="#e9e1d1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      ;(function () {
+        var d = document.documentElement
+        try {
+          var p = JSON.parse(localStorage.getItem('notepadview:prefs') || '{}')
+          d.dataset.theme = p.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
+        } catch (e) {
+          d.dataset.theme = 'day'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

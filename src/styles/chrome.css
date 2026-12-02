@@ -1,0 +1,504 @@
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.1rem 1.4rem 0;
+  min-height: 3.6rem;
+}
+
+.brand {
+  display: grid;
+  gap: 0.1rem;
+  color: var(--desk-ink);
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.brand__title {
+  font: 600 1.62rem var(--hand);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+/* ---------- Lamp cord ---------- */
+
+.cord {
+  position: fixed;
+  top: 0;
+  right: clamp(1.2rem, 4vw, 3rem);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.7rem 0.6rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cord__pull {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+}
+
+.cord__pull[data-tugged='true'] {
+  animation: tug 0.75s var(--ease-out);
+}
+
+@keyframes tug {
+  0% {
+    translate: 0 0;
+  }
+  22% {
+    translate: 0 1.3rem;
+  }
+  48% {
+    translate: 0 -0.35rem;
+  }
+  70% {
+    translate: 0 0.15rem;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+.cord__string {
+  width: 2px;
+  height: 7.2rem;
+  margin-top: -3rem; /* extends above the viewport so tugging never detaches it */
+  background: repeating-linear-gradient(to bottom, #8a7458 0 3px, #6c5a43 3px 5px);
+}
+
+.cord__bead {
+  width: 0.95rem;
+  height: 1.3rem;
+  margin-top: -1px;
+  border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+  background: radial-gradient(circle at 35% 28%, #fff4d4, #d9a445 45%, #85591a);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 0.3);
+  transition:
+    box-shadow 0.6s ease,
+    scale 0.3s var(--ease-spring);
+}
+
+.cord:hover .cord__bead {
+  scale: 1.12;
+}
+
+.cord[aria-pressed='true'] .cord__bead {
+  box-shadow:
+    0 3px 5px rgb(0 0 0 / 0.4),
+    0 0 18px 4px rgb(255 190 90 / 0.45);
+}
+
+.cord__label {
+  position: absolute;
+  right: calc(100% - 0.2rem);
+  top: 3.6rem;
+  white-space: nowrap;
+  font: 600 1.15rem var(--hand);
+  color: var(--desk-ink-2);
+  rotate: -6deg;
+  opacity: 0;
+  translate: 6px 0;
+  transition:
+    opacity 0.3s,
+    translate 0.3s var(--ease-out);
+}
+
+.cord:hover .cord__label,
+.cord:focus-visible .cord__label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.cord:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- Index tabs ---------- */
+
+.tabs {
+  position: absolute;
+  top: 4.8rem;
+  bottom: 3.5rem;
+  left: 100%;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tab {
+  --tab: #eee;
+  position: relative;
+  flex: 0 1 3.1rem;
+  min-height: 1.7rem;
+  width: 3.1rem;
+  margin-left: -0.9rem;
+  padding-left: 0.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0 0.55rem 0.55rem 0;
+  background-color: var(--tab);
+  background-image: var(--noise), linear-gradient(90deg, rgb(0 0 0 / 0.14), transparent 45%);
+  color: rgb(40 28 14 / 0.62);
+  font: 700 1.3rem var(--hand);
+  text-decoration: none;
+  box-shadow: 2px 2px 4px -1px rgb(var(--shadow) / 0.35);
+  transition:
+    translate 0.4s var(--ease-spring),
+    filter var(--theme-fade);
+}
+
+.tab:hover {
+  translate: 0.3rem 0;
+}
+
+.tab.is-active {
+  translate: 0.55rem 0;
+  color: rgb(40 28 14 / 0.85);
+}
+
+:root[data-theme='night'] .tab {
+  filter: saturate(0.85) brightness(0.92);
+}
+
+/* ---------- Tooltips ---------- */
+/* One look, two uses: the index tabs and the toolbar buttons. */
+
+.tab__tip,
+[data-tip]::after,
+[data-tip]::before {
+  position: absolute;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--tip);
+  transition:
+    opacity 0.16s ease,
+    translate 0.32s var(--ease-spring),
+    scale 0.32s var(--ease-spring);
+}
+
+.tab__tip,
+[data-tip]::after {
+  padding: 0.16rem 0.7rem 0.26rem;
+  border-radius: 0.5rem;
+  color: var(--tip-ink);
+  font: 600 1.18rem var(--hand);
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1px var(--tip-edge),
+    0 10px 22px -12px rgb(var(--shadow) / 0.6);
+}
+
+/* The little tail, a rotated square tucked behind the bubble */
+.tab__tip::before,
+[data-tip]::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 1px;
+  background: var(--tip);
+}
+
+/* Tab tooltips sit beside the tab and point left */
+.tab__tip {
+  left: calc(100% + 0.8rem);
+  top: 50%;
+  translate: -7px -50%;
+  scale: 0.96;
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.tab__tip::before {
+  position: absolute;
+  left: -0.22rem;
+  top: 50%;
+  translate: 0 -50%;
+  rotate: 45deg;
+  opacity: 1;
+  box-shadow: -1px 1px 0 var(--tip-edge);
+}
+
+@media (hover: hover) {
+  .tab:hover .tab__tip,
+  .tab:focus-visible .tab__tip {
+    opacity: 1;
+    translate: 0 -50%;
+    scale: 1;
+  }
+}
+
+/* Toolbar tooltips sit above the button and point down */
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  translate: -50% 7px;
+  scale: 0.96;
+  transform-origin: bottom center;
+}
+
+[data-tip]::before {
+  bottom: calc(100% + 0.32rem); /* half the diamond peeks below the bubble */
+  left: 50%;
+  translate: -50% 7px;
+  rotate: 45deg;
+  box-shadow: 1px 1px 0 var(--tip-edge);
+}
+
+@media (hover: hover) {
+  [data-tip]:hover:not(:disabled)::after,
+  [data-tip]:focus-visible::after {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
+
+  [data-tip]:hover:not(:disabled)::before,
+  [data-tip]:focus-visible::before {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+/* ---------- Toolbar ---------- */
+
+.dock {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--desk-ink);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow:
+    0 0 0 1px var(--chip-line),
+    0 1px 0 rgb(255 255 255 / 0.4) inset,
+    0 12px 28px -14px rgb(var(--shadow) / 0.5);
+  transition: background-color var(--theme-fade);
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: 500 0.88rem var(--serif);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
+}
+
+.tool svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool:hover:not(:disabled) {
+  background: rgb(from var(--desk-ink) r g b / 0.08);
+}
+
+.tool:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.tool:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tool--size span {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.toolbar__count {
+  min-width: 5.6rem;
+  text-align: center;
+  font: 600 1.32rem var(--hand);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.toolbar__sep {
+  width: 1px;
+  height: 1.2rem;
+  margin: 0 0.3rem;
+  background: currentColor;
+  opacity: 0.15;
+}
+
+.seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.18rem;
+  margin-right: 0.2rem;
+  border-radius: 999px;
+  background: rgb(from var(--desk-ink) r g b / 0.07);
+}
+
+.seg__thumb {
+  position: absolute;
+  inset: 0.18rem auto 0.18rem 0.18rem;
+  width: calc(50% - 0.18rem);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px rgb(var(--shadow) / 0.25),
+    0 0 0 1px rgb(var(--shadow) / 0.06);
+  transition: translate 0.45s var(--ease-spring);
+}
+
+.seg[data-value='type'] .seg__thumb {
+  translate: 100% 0;
+}
+
+.seg__opt {
+  position: relative;
+  height: 1.9rem;
+  width: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.seg__opt[aria-checked='true'] {
+  color: var(--ink);
+}
+
+.seg__opt--hand {
+  font: 700 1.3rem var(--hand);
+}
+
+.seg__opt--type {
+  font: 600 1.05rem var(--type);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--desk-ink-2);
+}
+
+.hint kbd {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  font: 500 0.7rem var(--serif);
+  text-align: center;
+  background: var(--chip);
+  box-shadow:
+    0 0 0 1px var(--chip-line),
+    0 1px 0 var(--chip-line);
+}
+
+@media (hover: none), (max-width: 700px) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 0.9rem 1rem 0;
+    min-height: 3.1rem;
+  }
+
+  .cord__string {
+    height: 5.4rem;
+  }
+
+  .tabs {
+    top: 100%;
+    bottom: auto;
+    left: 1.6rem;
+    right: 1.6rem;
+    flex-direction: row;
+    gap: 0.3rem;
+  }
+
+  .tab {
+    flex: 0 1 2.7rem;
+    width: auto;
+    min-width: 1.5rem;
+    min-height: 0;
+    height: 3.1rem;
+    margin: -0.7rem 0 0;
+    padding: 0.7rem 0 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background-image: var(--noise), linear-gradient(to bottom, rgb(0 0 0 / 0.14), transparent 45%);
+    font-size: 1.15rem;
+  }
+
+  .tab:hover {
+    translate: 0 0.2rem;
+  }
+
+  .tab.is-active {
+    translate: 0 0.45rem;
+  }
+
+  .tab__tip {
+    display: none;
+  }
+
+}
+
+@media (max-width: 420px) {
+  .toolbar__count {
+    display: none;
+  }
+  .toolbar__sep {
+    margin: 0 0.1rem;
+  }
+  .seg__opt {
+    width: 2.2rem;
+  }
+}
